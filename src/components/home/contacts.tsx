@@ -5,6 +5,7 @@ import { IoLogoWhatsapp } from "react-icons/io";
 import { useState } from "react";
 import { PHONE_NUMBER, WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/constants/admin";
 import Link from "next/link";
+import { trackLead } from "@/constants/analytics";
 
 const fieldStyle = {
   h: "52px",
@@ -25,6 +26,7 @@ const Contacts = () => {
 
   const send = () => {
     const text = `Здравствуйте! Меня зовут ${name || "—"}. Телефон: ${phone}. ${message}`.trim();
+    trackLead("whatsapp_form");
     window.open(`${WHATSAPP_LINK}?text=${encodeURIComponent(text)}`, "_blank");
   };
 

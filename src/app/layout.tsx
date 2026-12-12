@@ -1,22 +1,53 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@/styles/globals.scss";
 import LayoutPage from "./provider";
 import { SITE_NAME } from "@/constants/seo/seo.constants";
 import Script from "next/script";
+import { ADS_ID, GA_ID, SITE_URL } from "@/constants/analytics";
+import { PHONE_NUMBER } from "@/constants/admin";
 
 const DESCRIPTION =
-  "Спринтер такси и грузоперевозки по Бишкеку. Быстро, аккуратно и без выходных.";
+  "Спринтер такси и грузоперевозки по Бишкеку, Кара-Балте, Сокулуку и Иссык-Кулю. Mercedes Sprinter с гидробортом, переезды, сборка мебели. Без выходных с 8:00 до 22:00.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
   description: DESCRIPTION,
-  themeColor: "#ffffff",
+  alternates: { canonical: "/" },
   openGraph: {
     title: SITE_NAME,
     description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Спринтер Такси",
+    locale: "ru_RU",
+    type: "website",
   },
   robots: "index, follow",
 };
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  name: "Спринтер Такси",
+  url: SITE_URL,
+  telephone: PHONE_NUMBER.split(" ").join(""),
+  description: DESCRIPTION,
+  address: { "@type": "PostalAddress", addressLocality: "Бишкек", addressCountry: "KG" },
+  areaServed: ["Бишкек", "Кара-Балта", "Сокулук", "Иссык-Куль"],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "08:00",
+    closes: "22:00",
+  },
+};
+
+const gtagConfig = [GA_ID, ADS_ID]
+  .filter(Boolean)
+  .map((id) => `gtag('config', '${id}');`)
+  .join("\n");
 
 export default function RootLayout({
   children,
@@ -24,10 +55,9 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <head>
-        {/* Google Analytics */}
         <Script
           strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-FT4V71V5R5"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID || ADS_ID}`}
         />
         <Script
           id="google-analytics"
@@ -36,10 +66,15 @@ export default function RootLayout({
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
               gtag('js', new Date());
-              gtag('config', 'G-FT4V71V5R5');
+              ${gtagConfig}
             `,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body>

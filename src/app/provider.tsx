@@ -1,6 +1,8 @@
 "use client";
 import Footer from "@/components/navbar/footer";
 import Header from "@/components/navbar/header";
+import MobileBar from "@/components/navbar/mobile-bar";
+import ClickTracker from "@/components/analytics/click-tracker";
 import { Box, ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { FC, ReactNode } from "react";
 
@@ -15,6 +17,8 @@ const Providers: FC<LayoutPageProps> = ({ children }) => {
 				<Header />
 				{children}
 				<Footer />
+				<MobileBar />
+				<ClickTracker />
 			</ChakraProvider>
 		</div>
 	);

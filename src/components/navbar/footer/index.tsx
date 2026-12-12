@@ -6,9 +6,10 @@ import { IoLogoWhatsapp } from "react-icons/io";
 
 const Footer = () => {
   return (
-    <Box bg="#f5f5f7" borderTop="1px solid #d2d2d7" py={8} px="20px">
+    <Box bg="#f5f5f7" borderTop="1px solid #d2d2d7" pt={8} pb={{ base: "96px", md: 8 }} px="20px">
       <Link href={WHATSAPP_LINK} target="_blank">
         <Flex
+          display={{ base: "none", md: "flex" }}
           align="center"
           justify="center"
           position="fixed"

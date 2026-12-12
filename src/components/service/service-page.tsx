@@ -10,14 +10,14 @@ import { getService, SERVICES } from "@/constants/services";
 import Advantages from "@/components/home/advantages";
 import Contacts from "@/components/home/contacts";
 
-export const CallButtons = () => (
+export const CallButtons = ({ waText }: { waText?: string }) => (
   <Flex gap={3} flexWrap="wrap" justifyContent="center">
     <Link href={`tel:${PHONE_NUMBER.split(" ").join("")}`}>
       <Flex align="center" gap={2} h="50px" px="26px" borderRadius="999px" bg="#0071e3" color="white" fontSize="17px" fontWeight={500} _hover={{ bg: "#0077ed" }}>
         <FaPhoneAlt /> Позвонить
       </Flex>
     </Link>
-    <Link href={WHATSAPP_LINK} target="_blank">
+    <Link href={waText ? `${WHATSAPP_LINK}?text=${encodeURIComponent(waText)}` : WHATSAPP_LINK} target="_blank">
       <Flex align="center" gap={2} h="50px" px="26px" borderRadius="999px" border="1px solid #d2d2d7" color="#1d1d1f" fontSize="17px" fontWeight={500} _hover={{ bg: "#f5f5f7" }}>
         <IoLogoWhatsapp size={20} color="#1FBF35" /> WhatsApp
       </Flex>
@@ -29,10 +29,12 @@ export const PageHero = ({
   title,
   subtitle,
   image,
+  waText,
 }: {
   title: string;
   subtitle: string;
   image: string;
+  waText?: string;
 }) => (
   <Box bg="white" pt={{ base: "88px", md: "120px" }} px="20px">
     <div className="container">
@@ -44,7 +46,7 @@ export const PageHero = ({
           {subtitle}
         </Text>
         <Box mt={2}>
-          <CallButtons />
+          <CallButtons waText={waText} />
         </Box>
         <Box mt={{ base: 8, md: 12 }} maxW="980px" w="100%" borderRadius={{ base: "20px", md: "28px" }} overflow="hidden">
           <Image src={image} alt={title} width={1600} height={900} style={{ width: "100%", height: "auto", display: "block" }} />
@@ -89,7 +91,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
 
   return (
     <Box bg="white">
-      <PageHero title={s.title} subtitle={s.subtitle} image={s.image.src} />
+      <PageHero title={s.title} subtitle={s.subtitle} image={s.image.src} waText={`Здравствуйте! Интересует услуга: ${s.menu}.`} />
 
       <Box py={{ base: 14, md: 24 }} px="20px">
         <div className="container">

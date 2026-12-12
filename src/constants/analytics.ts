@@ -3,13 +3,14 @@
 // в Google Ads будут созданы конверсии «Звонок» и «WhatsApp».
 export const SITE_URL = "https://sprinter-azamat.vercel.app";
 
-export const GA_ID = "G-FT4V71V5R5";
+// Свой GA4 для Азамата пока не создан; старый счётчик Аргена убран.
+export const GA_ID = "";
 
 // Пример: "AW-1234567890"
-export const ADS_ID = "";
+export const ADS_ID = "AW-18630650201";
 // Пример: "AbCdEfGhIjk-12345" (метка из «Конверсии → Тег»)
-export const ADS_CALL_LABEL = "";
-export const ADS_WHATSAPP_LABEL = "";
+export const ADS_CALL_LABEL = "qITXCIzE5ModENnS5LNF";
+export const ADS_WHATSAPP_LABEL = "Y5j1CI_E5ModENnS5LNF";
 
 export type LeadKind = "call" | "whatsapp" | "whatsapp_form";
 

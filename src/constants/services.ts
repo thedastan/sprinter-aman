@@ -2,7 +2,7 @@ import { StaticImageData } from "next/image";
 import card1 from "@/assets/img/card1.png";
 import card2 from "@/assets/img/card2.jpeg";
 import card3 from "@/assets/img/card3.jpeg";
-import fon from "@/assets/img/fon.png";
+import card4 from "@/assets/img/card4.jpeg";
 
 export interface Service {
   slug: string;
@@ -21,14 +21,14 @@ export const SERVICES: Service[] = [
   {
     slug: "gruzoperevozki",
     menu: "Грузоперевозки",
-    title: "Грузоперевозки на Mercedes Sprinter с гидробортом",
+    title: "Грузоперевозки на спринтере с гидробортом",
     subtitle:
       "Бортовой фургон с задним гидробортом — удобная погрузка и выгрузка паллет, техники, мебели и негабарита без рампы и погрузчиков. По городу и между городами.",
     price: "Стоимость договорная",
     image: card1,
-    metaTitle: "Грузоперевозки на Mercedes Sprinter с гидробортом — Бишкек",
+    metaTitle: "Грузоперевозки на спринтере с гидробортом — Бишкек",
     metaDescription:
-      "Грузоперевозки на Mercedes Sprinter с гидробортом по Бишкеку и регионам. Паллеты, техника, мебель, переезды. Работаем без выходных с 8:00 до 22:00.",
+      "Грузоперевозки на спринтере с гидробортом по Бишкеку и регионам. Паллеты, техника, мебель, переезды. Работаем без выходных с 8:00 до 22:00.",
     includes: [
       "Гидроборт — погрузка без рампы и погрузчиков",
       "Европаллеты, коробки, бытовая техника",
@@ -51,7 +51,7 @@ export const SERVICES: Service[] = [
     subtitle:
       "Переезд под ключ: погрузка, перевозка и разгрузка. При необходимости разберём и соберём мебель.",
     price: "Стоимость договорная",
-    image: fon,
+    image: card4,
     metaTitle: "Переезд квартиры и офиса в Бишкеке — спринтер с грузчиками",
     metaDescription:
       "Квартирный и офисный переезд в Бишкеке: спринтер, грузчики, сборка мебели. Работаем без выходных с 8:00 до 22:00.",

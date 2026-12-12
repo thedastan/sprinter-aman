@@ -2,7 +2,7 @@ import { Box, Flex, Grid, Text } from "@chakra-ui/react";
 import card1 from "@/assets/img/card1.png";
 import card2 from "@/assets/img/card2.jpeg";
 import card3 from "@/assets/img/card3.jpeg";
-import fon from "@/assets/img/fon.png";
+import card4 from "@/assets/img/card4.jpeg";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,7 +15,7 @@ const Card = () => {
       desc: "Быстрая и надёжная перевозка грузов любого объёма по городу и региону.",
     },
     {
-      image: fon,
+      image: card4,
       title: "Переезд",
       href: "/pereezd",
       desc: "Квартирный и офисный переезд под ключ: погрузка, перевозка, разгрузка.",

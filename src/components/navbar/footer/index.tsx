@@ -3,6 +3,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 import { IoLogoWhatsapp } from "react-icons/io";
+import { FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -36,11 +37,19 @@ const Footer = () => {
           justifyContent="space-between"
           color="#6e6e73"
           fontSize="13px"
+          pr={{ md: "72px" }}
+          textAlign="center"
         >
           <Text fontWeight={600} color="#1d1d1f">
             Спринтер Такси
           </Text>
           <Text>© {new Date().getFullYear()} Спринтер Такси. Все права защищены</Text>
+          <Flex align="center" gap={1.5}>
+            <Text>Разработка сайта — ИП Мукеев Дастан</Text>
+            <a href="https://www.instagram.com/dastan.mukeev/" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", gap: 4, color: "#0071e3" }}>
+              <FaInstagram /> dastan.mukeev
+            </a>
+          </Flex>
         </Flex>
       </div>
     </Box>

@@ -7,7 +7,7 @@ import { ADS_ID, GA_ID, SITE_URL } from "@/constants/analytics";
 import { PHONE_NUMBER } from "@/constants/admin";
 
 const DESCRIPTION =
-  "Спринтер такси и грузоперевозки по Бишкеку, Кара-Балте, Сокулуку и Иссык-Кулю. Mercedes Sprinter с гидробортом, переезды, сборка мебели. Без выходных с 8:00 до 22:00.";
+  "Спринтер такси и грузоперевозки по Бишкеку, Кара-Балте, Сокулуку и Иссык-Кулю. Спринтер с гидробортом, переезды, сборка мебели. Без выходных с 8:00 до 22:00.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   robots: "index, follow",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "only light" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -53,8 +53,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru">
+    <html lang="ru" style={{ colorScheme: "only light", background: "#ffffff" }}>
       <head>
+        <meta name="color-scheme" content="only light" />
         <Script
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID || ADS_ID}`}

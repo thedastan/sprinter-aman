@@ -2,7 +2,6 @@ import { Box, Flex, Grid, Text } from "@chakra-ui/react";
 import card1 from "@/assets/img/card1.png";
 import card2 from "@/assets/img/card2.jpeg";
 import card3 from "@/assets/img/card3.jpeg";
-import card4 from "@/assets/img/card4.jpeg";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -26,12 +25,6 @@ const Card = () => {
       href: "/sborka-mebeli",
       desc: "Разберём, перевезём и аккуратно соберём на новом месте.",
     },
-    {
-      image: card4,
-      title: "Вывоз мусора",
-      href: "/vyvoz-musora",
-      desc: "Избавим от строительного и бытового мусора оперативно.",
-    },
   ];
 
   return (
@@ -47,7 +40,7 @@ const Card = () => {
           Услуги
         </Text>
         <Grid
-          templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }}
+          templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(3, 1fr)" }}
           gap={{ base: 4, md: 5 }}
         >
           {data.map((el, index) => (

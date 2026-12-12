@@ -2,7 +2,6 @@ import { StaticImageData } from "next/image";
 import card1 from "@/assets/img/card1.png";
 import card2 from "@/assets/img/card2.jpeg";
 import card3 from "@/assets/img/card3.jpeg";
-import card4 from "@/assets/img/card4.jpeg";
 import fon from "@/assets/img/fon.png";
 
 export interface Service {
@@ -109,29 +108,6 @@ export const SERVICES: Service[] = [
       "Пришлите фото мебели в WhatsApp",
       "Согласуем стоимость и время",
       "Разберём, перевезём и соберём",
-    ],
-  },
-  {
-    slug: "vyvoz-musora",
-    menu: "Вывоз мусора",
-    title: "Вывоз мусора в Бишкеке",
-    subtitle:
-      "Вывезем строительный и бытовой мусор, старую мебель и технику. Погрузку сделают грузчики.",
-    price: "от 1500 сом",
-    image: card4,
-    metaTitle: "Вывоз мусора в Бишкеке — от 1500 сом",
-    metaDescription:
-      "Вывоз строительного и бытового мусора по Бишкеку от 1500 сом. Погрузка грузчиками. Работаем без выходных.",
-    includes: [
-      "Вывоз строительного мусора",
-      "Вывоз бытового мусора",
-      "Вывоз старой мебели и техники",
-      "Погрузка силами грузчиков",
-    ],
-    steps: [
-      "Пришлите фото мусора в WhatsApp",
-      "Назовём стоимость и время подачи",
-      "Погрузим и вывезем мусор",
     ],
   },
 ];

@@ -75,11 +75,17 @@
 
 .container {
 	width: 100%;
-	max-width: 1300px;
+	max-width: 1120px;
 	margin: 0 auto;
 }
 
-body{
-	background: #EFEFEF;
+body {
+	background: #ffffff;
+	color: #1d1d1f;
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+		"Inter", "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	letter-spacing: -0.01em;
 }
 

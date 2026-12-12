@@ -1,4 +1,4 @@
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
 import card1 from "@/assets/img/card1.png";
 import card2 from "@/assets/img/card2.jpeg";
 import card3 from "@/assets/img/card3.jpeg";
@@ -10,75 +10,75 @@ const Card = () => {
   const data = [
     {
       image: card1,
-      title: "Доставка по региону",
+      title: "Грузоперевозки",
       href: "/gruzoperevozki",
-      desc: "Обеспечим быструю и надежную перевозку грузов любого объема.",
-      price: "стоимость договорная",
+      desc: "Быстрая и надёжная перевозка грузов любого объёма по городу и региону.",
     },
     {
       image: card2,
       title: "Грузчики",
       href: "/gruzchiki",
       desc: "Профессиональная помощь в погрузке и разгрузке.",
-      price: "350 сом/час",
     },
     {
       image: card3,
-      title: "Разборка/сборка мебели",
+      title: "Сборка мебели",
       href: "/sborka-mebeli",
-      desc: "Выполняется качественно и быстро.",
-      price: "стоимость договорная",
+      desc: "Разберём, перевезём и аккуратно соберём на новом месте.",
     },
     {
       image: card4,
       title: "Вывоз мусора",
       href: "/vyvoz-musora",
-      desc: "Избавим вас от строительного или бытового мусора оперативно.",
-      price: "от 1500 сом",
+      desc: "Избавим от строительного и бытового мусора оперативно.",
     },
   ];
+
   return (
-    <Box id="card" p="20px" mt={-20}>
+    <Box id="card" bg="white" py={{ base: 14, md: 24 }} px="20px">
       <div className="container">
-        <Flex
-          gap={4}
-          justifyContent="center"
-          flexDir={{ md: "row", base: "column" }}
+        <Text
+          as="h2"
+          fontSize={{ base: "30px", md: "44px" }}
+          fontWeight={700}
+          letterSpacing="-0.02em"
+          mb={{ base: 8, md: 12 }}
+        >
+          Услуги
+        </Text>
+        <Grid
+          templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }}
+          gap={{ base: 4, md: 5 }}
         >
           {data.map((el, index) => (
             <Link key={index} href={el.href}>
-            <Flex
-              flexDirection="column"
-              gap={2}
-              w={{ md: 310, base: "100%" }}
-              bg="white"
-              borderRadius={10}
-              p={4}
-            >
-              <Box h="112px" rounded="6px" overflow="hidden">
-                <Image
-                  style={{ width: "100%", height: "100%" }}
-                  src={el.image}
-                  alt="img"
-                  className="full-image"
-                />
-              </Box>
-              <Text color="black" fontSize={18} fontWeight={600}>
-                {el.title}
-              </Text>
-              <Text color="gray" fontSize={16} fontWeight={400}>
-                {el.desc}
-              </Text>
-              <Text color="#237B2F" fontSize={16} fontWeight={400} mt={1}>
-                {el.price}
-              </Text>
-              <Text color="#4762FF" fontSize={15} fontWeight={500}>
-                Подробнее →
-              </Text>
-            </Flex>
+              <Flex
+                flexDirection="column"
+                h="100%"
+                bg="#f5f5f7"
+                borderRadius="20px"
+                overflow="hidden"
+                transition="background .2s"
+                _hover={{ bg: "#ececee" }}
+              >
+                <Box h={{ base: "200px", md: "180px" }} overflow="hidden">
+                  <Image src={el.image} alt={el.title} className="full-image" />
+                </Box>
+                <Flex flexDirection="column" gap={2} p={{ base: 5, md: 6 }} flex="1">
+                  <Text fontSize="22px" fontWeight={600} color="#1d1d1f">
+                    {el.title}
+                  </Text>
+                  <Text fontSize="16px" color="#6e6e73" lineHeight={1.4} flex="1">
+                    {el.desc}
+                  </Text>
+                  <Text fontSize="16px" fontWeight={500} color="#0071e3" mt={1}>
+                    Подробнее
+                  </Text>
+                </Flex>
+              </Flex>
             </Link>
           ))}
-        </Flex>
+        </Grid>
       </div>
     </Box>
   );

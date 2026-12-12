@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import "@/styles/globals.scss";
 import LayoutPage from "./provider";
 import { SITE_NAME } from "@/constants/seo/seo.constants";
-import { inter } from "@/constants/fonts/fonts";
 import Script from "next/script";
+
+const DESCRIPTION =
+  "Спринтер такси и грузоперевозки по Бишкеку. Быстро, аккуратно и без выходных.";
 
 export const metadata: Metadata = {
   title: SITE_NAME,
-  description: "Быстрая услуга спринтера!",
+  description: DESCRIPTION,
   themeColor: "#ffffff",
-  verification: {
-    google: "fQ0IqJz2eTDIDxVnU7cEV8OYPUrHscc9wXzSRQaozgY",
-  },
   openGraph: {
     title: SITE_NAME,
-    description: "Быстрая услуга спринтера!",
+    description: DESCRIPTION,
   },
   robots: "index, follow",
 };
@@ -43,7 +42,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body>
         <LayoutPage>{children}</LayoutPage>
       </body>
     </html>

@@ -1,178 +1,94 @@
 "use client";
 import { Box, Button, Flex, Input, Text, Textarea } from "@chakra-ui/react";
-import Image from "next/image";
-import oshka from "@/assets/img/oshka.png";
-import bilain from "@/assets/img/bilain.png";
-import mega from "@/assets/img/megacom.png";
+import { FaPhoneAlt } from "react-icons/fa";
+import { IoLogoWhatsapp } from "react-icons/io";
 import { useState } from "react";
-import {
-  PHONE_NUMBER,
-  PHONE_NUMBER_2,
-  PHONE_NUMBER_BILAIN,
-} from "@/constants/admin";
+import { PHONE_NUMBER, WHATSAPP_NUMBER, WHATSAPP_LINK } from "@/constants/admin";
 import Link from "next/link";
 
-const Contacts = () => {
-  const [value, setValue] = useState("+996");
-  const [isFocused, setIsFocused] = useState(false);
+const fieldStyle = {
+  h: "52px",
+  border: "1px solid #d2d2d7",
+  borderRadius: "12px",
+  bg: "white",
+  color: "#1d1d1f",
+  p: "0 16px",
+  fontSize: "16px",
+  _placeholder: { color: "#86868b" },
+  _focus: { borderColor: "#0071e3", boxShadow: "0 0 0 3px rgba(0,113,227,.15)" },
+};
 
-  const data = [
-    {
-      image: oshka,
-      number: PHONE_NUMBER,
-    },
-    {
-      image: oshka,
-      number: PHONE_NUMBER_2,
-    },
-  ];
+const Contacts = () => {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("+996 ");
+  const [message, setMessage] = useState("");
+
+  const send = () => {
+    const text = `Здравствуйте! Меня зовут ${name || "—"}. Телефон: ${phone}. ${message}`.trim();
+    window.open(`${WHATSAPP_LINK}?text=${encodeURIComponent(text)}`, "_blank");
+  };
 
   return (
-    <Box id="contact" p="20px" bg="#333333">
+    <Box id="contact" bg="white" py={{ base: 14, md: 24 }} px="20px">
       <div className="container">
-        {/* <Container maxW={CONTAINER_WIDTH}>  */}
         <Flex
-          flexDir={{ md: "row", base: "column" }}
-          py={{ md: 20, base: 10 }}
-          alignItems="center"
+          flexDir={{ base: "column", md: "row" }}
+          gap={{ base: 10, md: 16 }}
           justifyContent="space-between"
         >
-          <Flex flexDir={{ md: "column", base: "column-reverse" }}>
-            <Box mt={{ md: 0, base: 10 }}>
-              <Text
-                color="white"
-                fontSize={{ md: 60, base: 32 }}
-                fontWeight={700}
-              >
-                Оставьте заявку
-              </Text>
-              <Text
-                mt={{ md: 0, base: 1 }}
-                color="#FAFAFA"
-                fontSize={18}
-                fontWeight={400}
-              >
-                Закажите услуги спринтера быстро и удобно!
-              </Text>
-            </Box>
-
-            <Flex
-              justifyContent="space-between"
-              mt={{ md: 12, base: 0 }}
-              gap={{ md: 4, base: 1 }}
-            >
-              {data.map((el, index) => (
-                <Link key={index} href={`tel:${el.number}`}>
-                  <Flex
-                    gap={{ md: 4, base: 2 }}
-                    justifyContent="center"
-                    alignItems="center"
-                    bg="white"
-                    w={{ md: 223, base: 160 }}
-                    h={{ md: "52px", base: "30px" }}
-                    borderRadius={{ md: "10px", base: "5px" }}
-                  >
-                    <Box
-                      w={{ md: "35px", base: "20px" }}
-                      h={{ md: "32px", base: "20px" }}
-                    >
-                      <Image
-                        style={{ width: "100%", height: "100%" }}
-                        src={el.image}
-                        alt=""
-                      />
-                    </Box>
-                    <Text fontSize={{ md: 16, base: 11 }}>{el.number}</Text>
-                  </Flex>
-                </Link>
-              ))}
-            </Flex>
-            <Text
-              mt="3"
-              textTransform="uppercase"
-              color="#FAFAFA"
-              fontSize={18}
-              fontWeight={400}
-              py={2}
-            >
-              • Арген
+          <Box maxW="460px">
+            <Text as="h2" fontSize={{ base: "30px", md: "44px" }} fontWeight={700} letterSpacing="-0.02em">
+              Оставьте заявку
             </Text>
-          </Flex>
-          <Flex
-            mt={{ md: 0, base: 10 }}
-            w={{ md: 407, base: "100%" }}
-            flexDirection="column"
-            gap={4}
-            color="white"
-          >
-            <Box>
-              <Text fontSize={14} fontWeight={500} ml={4} py={1}>
-                Имя
-              </Text>
-              <Input
-                borderRadius={{ md: "10px", base: "8px" }}
-                _placeholder={{ color: "gray.400" }}
-                w={{ md: 407, base: "100%" }}
-                h="52px"
-                border="none"
-                color="white"
-                bg="#FFFFFF14"
-                p="0 15px"
-                type="text"
-                placeholder="Введте имя"
-              />
-            </Box>
+            <Text mt={3} fontSize={{ base: "17px", md: "20px" }} color="#6e6e73" lineHeight={1.4}>
+              Закажите спринтер или грузоперевозку — ответим быстро в WhatsApp или перезвоним.
+            </Text>
 
-            <Box>
-              <Text fontSize={14} fontWeight={500} ml={4} py={1}>
-                Номер
-              </Text>
-              <Input
-                borderRadius={{ md: "10px", base: "8px" }}
-                _placeholder={{ color: "gray.400" }}
-                w={{ md: 407, base: "100%" }}
-                h="52px"
-                border="none"
-                bg="#FFFFFF14"
-                p="0 15px"
-                type="text"
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(value === "+996" ? false : true)}
-                color={isFocused || value !== "+996" ? "white" : "gray.400"} // Цвет текста
-              />
-            </Box>
+            <Flex gap={3} mt={8} flexWrap="wrap">
+              <Link href={`tel:${PHONE_NUMBER.split(" ").join("")}`}>
+                <Flex align="center" gap={2} h="50px" px="24px" borderRadius="999px" bg="#0071e3" color="white" fontSize="17px" fontWeight={500} _hover={{ bg: "#0077ed" }}>
+                  <FaPhoneAlt /> {PHONE_NUMBER}
+                </Flex>
+              </Link>
+              <Link href={WHATSAPP_LINK} target="_blank">
+                <Flex align="center" gap={2} h="50px" px="24px" borderRadius="999px" border="1px solid #d2d2d7" color="#1d1d1f" fontSize="17px" fontWeight={500} _hover={{ bg: "#f5f5f7" }}>
+                  <IoLogoWhatsapp size={20} color="#1FBF35" /> WhatsApp
+                </Flex>
+              </Link>
+            </Flex>
+          </Box>
 
-            <Box>
-              <Text fontSize={14} fontWeight={500} ml={4} py={1}>
-                Сообщение
-              </Text>
-              <Textarea
-                borderRadius={{ md: "10px", base: "8px" }}
-                _placeholder={{ color: "gray.400" }}
-                w={{ md: 407, base: "100%" }}
-                h="84px"
-                border="none"
-                color="white"
-                bg="#FFFFFF14"
-                p="8px 15px"
-                placeholder="Текст..."
-              />
-            </Box>
-
+          <Flex w={{ base: "100%", md: "420px" }} flexDirection="column" gap={4}>
+            <Input {...fieldStyle} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ваше имя" />
+            <Input {...fieldStyle} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Номер телефона" />
+            <Textarea
+              border="1px solid #d2d2d7"
+              borderRadius="12px"
+              bg="white"
+              color="#1d1d1f"
+              p="12px 16px"
+              h="110px"
+              fontSize="16px"
+              _placeholder={{ color: "#86868b" }}
+              _focus={{ borderColor: "#0071e3", boxShadow: "0 0 0 3px rgba(0,113,227,.15)" }}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Что нужно перевезти?"
+            />
             <Button
-              mt={2}
-              w={{ md: 407, base: "100%" }}
-              h="57px"
-              borderRadius={{ md: "10px", base: "8px" }}
-              bg="#4762FF"
+              onClick={send}
+              h="52px"
+              borderRadius="999px"
+              bg="#0071e3"
+              color="white"
+              fontSize="17px"
+              fontWeight={500}
+              _hover={{ bg: "#0077ed" }}
             >
-              Отправить
+              Отправить в WhatsApp
             </Button>
           </Flex>
         </Flex>
-        {/* </Container> */}
       </div>
     </Box>
   );

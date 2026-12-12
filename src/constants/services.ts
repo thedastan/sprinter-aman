@@ -136,12 +136,4 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const PRICES = [
-  { name: "Грузчики", price: "350 сом/час", slug: "gruzchiki" },
-  { name: "Вывоз мусора", price: "от 1500 сом", slug: "vyvoz-musora" },
-  { name: "Грузоперевозки по Бишкеку и региону", price: "договорная", slug: "gruzoperevozki" },
-  { name: "Переезд квартиры или офиса", price: "договорная", slug: "pereezd" },
-  { name: "Разборка и сборка мебели", price: "договорная", slug: "sborka-mebeli" },
-];
-
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);

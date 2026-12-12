@@ -1,186 +1,71 @@
+"use client";
 import React, { useState } from "react";
-import { Box, Flex, IconButton, Link, Text } from "@chakra-ui/react";
-import { IoClose, IoCloseOutline } from "react-icons/io5";
+import { Box, Flex, Link, Text } from "@chakra-ui/react";
+import { IoClose } from "react-icons/io5";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { MdAccessTimeFilled } from "react-icons/md";
-import { FaPhoneAlt } from "react-icons/fa";
 import { PHONE_NUMBER, WHATSAPP_LINK } from "@/constants/admin";
-import Image from "next/image";
 
-import img1 from "@/assets/img/oshka.png";
-import img2 from "@/assets/img/bilain.png";
-import img4 from "@/assets/img/whatsapp.png";
+const nav = [
+  { name: "Услуги", path: "/#card" },
+  { name: "Преимущества", path: "/#advantages" },
+  { name: "Контакты", path: "/#contact" },
+];
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const nav = [
-    {
-      name: "Услуги",
-      path: "/#card",
-    },
-    {
-      name: "Цены",
-      path: "/ceny",
-    },
-    {
-      name: "Преимущества",
-      path: "/#advantages",
-    },
-    {
-      name: "Контакты",
-      path: "/#contact",
-    },
-  ];
-
-  const num = [
-    {
-      image: img1,
-      tel: PHONE_NUMBER,
-      link: `tel:${PHONE_NUMBER}`,
-    },
-    {
-      image: img4,
-      tel: PHONE_NUMBER,
-      link: WHATSAPP_LINK,
-    },
-  ];
+  const close = () => setIsOpen(false);
 
   return (
     <Box
-      position={{ base: "absolute", md: "relative" }}
+      position="fixed"
+      top={0}
+      left={0}
       w="100%"
-      bg={{ base: isOpen ? "none" : "none", md: "white" }}
-      py={4}
+      zIndex={30}
+      bg="rgba(255,255,255,0.8)"
+      backdropFilter="saturate(180%) blur(20px)"
+      borderBottom="1px solid rgba(0,0,0,0.08)"
     >
       <div className="container">
-        <Flex
-          p={{ base: isOpen ? "0 " : "0 20px", md: "0 20px" }}
-          justify="space-between"
-          align="center"
-        >
-          <Flex w="250px" gap={2} color={{ base: "white", md: "black" }}>
-            <Text fontSize={20}>
-              <MdAccessTimeFilled />
-            </Text>
-            <Box>
-              <Text
-                color={{ base: "white", md: "grey" }}
-                fontSize={14}
-                fontWeight={400}
-              >
-                График работы:
-              </Text>
-              <Text
-                color={{ base: "white", md: "black" }}
-                fontSize={14}
-                fontWeight={400}
-              >
-                С 8:00 до 22:00 без выходных
-              </Text>
-            </Box>
-          </Flex>
+        <Flex h="52px" px="20px" align="center" justify="space-between">
+          <Link href="/#services" fontSize="20px" fontWeight={600} color="#1d1d1f" textDecor="none" letterSpacing="-0.02em">
+            Спринтер
+          </Link>
 
-          <IconButton
-            display={{ base: "block", md: "none" }}
-            aria-label="Toggle Navigation"
-            variant="outline"
-            color="white"
-            borderColor="white"
-            border="none"
-            onClick={toggleMenu}
-            as={isOpen ? IoClose : RxHamburgerMenu}
-          />
-
-          <Flex
-            justifyContent="center"
-            alignItems="end"
-            direction={{ base: "column", md: "row" }}
-            display={{ base: isOpen ? "flex" : "none", md: "flex" }}
-            gap={{ base: 4, md: 8 }}
-            position={{ base: "absolute", md: "static" }}
-            p={4}
-            bg={{ md: "white", base: "#EFEFEF" }}
-            w={{ base: "100%", md: "50%" }}
-            top="0"
-            zIndex={1}
-          >
-            <IconButton
-              display={{ base: "block", md: "none" }}
-              aria-label="Toggle Navigation"
-              variant="outline"
-              color="black"
-              borderColor="white"
-              border="none"
-              left={0}
-              onClick={toggleMenu}
-              as={isOpen ? IoCloseOutline : RxHamburgerMenu}
-            />
-            <Box
-              display={{ base: "none", md: "flex" }}
-              gap="30px"
-              border="none"
-            >
-              {nav.map((el, index) => (
-                <Link key={index} href={el.path} border="none" textDecor="none">
-                  {el.name}
-                </Link>
-              ))}
-            </Box>
-
-            <Box
-              mt={4}
-              py={4}
-              w="100%"
-              display={{ base: "flex", md: "none" }}
-              flexDirection="column"
-              gap={5}
-            >
-              {num.map((el, index) => (
-                <Link key={index} href={el.link} textDecor="none">
-                  <Flex
-                    borderRadius={10}
-                    gap={4}
-                    bg="white"
-                    p={4}
-                    w="100%"
-                    alignItems="center"
-                    justifyContent="center"
-                  >
-                    <Image
-                      style={{ height: "35px", width: "40px" }}
-                      src={el.image}
-                      alt="img"
-                    />
-                    <Text fontSize={16} fontWeight={400}>
-                      {el.tel}
-                    </Text>
-                  </Flex>
-                </Link>
-              ))}
-            </Box>
-          </Flex>
-
-          <Box
-            display={{ md: "flex", base: "none" }}
-            w="160px"
-            gap={2}
-            color="black"
-          >
-            <Text mt={1} fontSize={16}>
-              <FaPhoneAlt />
-            </Text>
-            <Box>
-              <Link href={`tel:${PHONE_NUMBER}`}>
-                <Text color="black" fontSize={14} fontWeight={400}>
-                  {PHONE_NUMBER}
-                </Text>
+          <Flex display={{ base: "none", md: "flex" }} align="center" gap={8}>
+            {nav.map((el) => (
+              <Link key={el.name} href={el.path} fontSize="15px" color="#1d1d1f" textDecor="none" _hover={{ color: "#0071e3" }}>
+                {el.name}
               </Link>
-            </Box>
+            ))}
+            <Link href={`tel:${PHONE_NUMBER.split(" ").join("")}`} fontSize="15px" fontWeight={500} color="#0071e3" textDecor="none">
+              {PHONE_NUMBER}
+            </Link>
+          </Flex>
+
+          <Box display={{ base: "block", md: "none" }} fontSize="24px" color="#1d1d1f" onClick={() => setIsOpen(!isOpen)} cursor="pointer">
+            {isOpen ? <IoClose /> : <RxHamburgerMenu />}
           </Box>
         </Flex>
       </div>
+
+      {isOpen && (
+        <Box display={{ base: "block", md: "none" }} bg="rgba(255,255,255,0.98)" borderTop="1px solid rgba(0,0,0,0.08)" px="20px" py={4}>
+          <Flex flexDirection="column" gap={4}>
+            {nav.map((el) => (
+              <Link key={el.name} href={el.path} onClick={close} fontSize="18px" color="#1d1d1f" textDecor="none">
+                {el.name}
+              </Link>
+            ))}
+            <Link href={`tel:${PHONE_NUMBER.split(" ").join("")}`} onClick={close} fontSize="18px" fontWeight={500} color="#0071e3" textDecor="none">
+              {PHONE_NUMBER}
+            </Link>
+            <Link href={WHATSAPP_LINK} target="_blank" onClick={close} fontSize="18px" color="#1FBF35" textDecor="none">
+              WhatsApp
+            </Link>
+          </Flex>
+        </Box>
+      )}
     </Box>
   );
 };

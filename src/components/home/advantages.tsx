@@ -1,4 +1,4 @@
-import { Box, Container, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
 import React from "react";
 
 import img1 from "@/assets/img/why1.png";
@@ -6,79 +6,53 @@ import img2 from "@/assets/img/why2.png";
 import img3 from "@/assets/img/why3.png";
 import img4 from "@/assets/img/why4.png";
 import Image from "next/image";
-import { CONTAINER_WIDTH } from "@/config/_variables.config";
 
 const data = [
-  {
-    image: img1,
-    title: "Опытные грузчики",
-  },
-  {
-    image: img2,
-    title: "Выезд в любой район",
-  },
-  {
-    image: img3,
-    title: "Современный транспорт",
-  },
-  {
-    image: img4,
-    title: "Гибкие условия",
-  },
+  { image: img1, title: "Опытные грузчики" },
+  { image: img2, title: "Выезд в любой район" },
+  { image: img3, title: "Современный транспорт" },
+  { image: img4, title: "Гибкие условия" },
 ];
 
 const Advantages = () => {
   return (
-    <Box id="advantages" py={20}>
+    <Box id="advantages" bg="#f5f5f7" py={{ base: 14, md: 24 }} px="20px">
       <div className="container">
-        <Flex
-          flexDir="column"
-          alignItems="start"
-          justifyContent="end"
-          pb="36px"
-          pt={{ md: "60px", base: "50px" }}
-          px={{ md: "30px", base: "4" }}
-          borderRadius={16}
-          bg="white"
+        <Text
+          as="h2"
+          fontSize={{ base: "30px", md: "44px" }}
+          fontWeight={700}
+          letterSpacing="-0.02em"
+          mb={{ base: 8, md: 12 }}
         >
-          <Text lineHeight="41px" maxW="317px" fontSize={34} fontWeight={700}>
-            Почему выбирают нас?
-          </Text>
-          <Flex
-            w="100%"
-            flexDir={{ md: "row", base: "column" }}
-            justifyContent="center"
-            gap={4}
-            mt="30px"
-          >
-            {data.map((el, index) => (
-              <Flex
-                gap="4px"
-                borderRadius={20}
-                flexDir={{ md: "column", base: "row" }}
-                justifyContent={{ md: "center", base: "start" }}
-                alignItems="center"
-                w={{ md: 299, base: "100%" }}
-                h={{ md: 201, base: 135 }}
-                bg="#EFEFEF"
-                p={{ md: 0, base: 4 }}
-                gapX={{ md: 0, base: 4 }}
-                key={index}
-              >
-                <Box w={{ md: 99, base: 75 }} h={{ md: 99, base: 75 }}>
-                  <Image
-                    style={{ width: "100%", height: "100%" }}
-                    src={el.image}
-                    alt="img"
-                  />
-                </Box>
-                <Text fontSize={18} fontWeight={600}>
-                  {el.title}
-                </Text>
-              </Flex>
-            ))}
-          </Flex>
-        </Flex>
+          Почему выбирают нас
+        </Text>
+        <Grid
+          templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }}
+          gap={{ base: 4, md: 5 }}
+        >
+          {data.map((el, index) => (
+            <Flex
+              key={index}
+              flexDir={{ base: "row", lg: "column" }}
+              alignItems="center"
+              justifyContent={{ base: "flex-start", lg: "center" }}
+              textAlign={{ base: "left", lg: "center" }}
+              gap={4}
+              bg="white"
+              borderRadius="20px"
+              p={{ base: 5, lg: 10 }}
+              minH={{ lg: "220px" }}
+            >
+              <Box w={{ base: "56px", lg: "88px" }} h={{ base: "56px", lg: "88px" }} flexShrink={0}>
+                <Image style={{ width: "100%", height: "100%" }} src={el.image} alt="" />
+              </Box>
+              <Text fontSize={{ base: "18px", lg: "19px" }} fontWeight={600} color="#1d1d1f">
+                {el.title}
+              </Text>
+            </Flex>
+          ))}
+        </Grid>
       </div>
     </Box>
   );

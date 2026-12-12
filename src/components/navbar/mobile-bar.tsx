@@ -14,22 +14,22 @@ const MobileBar = () => (
     left={0}
     w="100%"
     zIndex={40}
-    bg="rgba(255,255,255,0.92)"
+    bg="rgba(255,255,255,0.9)"
     backdropFilter="saturate(180%) blur(20px)"
-    borderTop="1px solid rgba(0,0,0,0.08)"
+    borderTop="1px solid rgba(0,0,0,0.1)"
     px="12px"
     pt="10px"
     pb="calc(10px + env(safe-area-inset-bottom))"
   >
     <Flex gap={2}>
       <Link href={`tel:${PHONE_NUMBER.split(" ").join("")}`} style={{ flex: 1 }}>
-        <Flex align="center" justify="center" gap={2} h="48px" borderRadius="999px" bg="#0071e3" color="white" fontSize="17px" fontWeight={600}>
-          <FaPhoneAlt /> Позвонить
+        <Flex align="center" justify="center" gap={2} h="50px" borderRadius="999px" bg="#0a0a0a" color="white" fontSize="16px" fontWeight={700}>
+          <FaPhoneAlt size={13} /> Позвонить
         </Flex>
       </Link>
       <Link href={WHATSAPP_LINK} target="_blank" style={{ flex: 1 }}>
-        <Flex align="center" justify="center" gap={2} h="48px" borderRadius="999px" bg="#1FBF35" color="white" fontSize="17px" fontWeight={600}>
-          <IoLogoWhatsapp size={22} /> WhatsApp
+        <Flex align="center" justify="center" gap={2} h="50px" borderRadius="999px" bg="#1FBF35" color="#0a0a0a" fontSize="16px" fontWeight={700}>
+          <IoLogoWhatsapp size={20} /> WhatsApp
         </Flex>
       </Link>
     </Flex>

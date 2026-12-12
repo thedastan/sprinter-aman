@@ -75,25 +75,43 @@
 
 .container {
 	width: 100%;
-	max-width: 1120px;
+	max-width: 1200px;
 	margin: 0 auto;
+}
+
+html {
+	scroll-behavior: smooth;
+	background: #ffffff;
+	color-scheme: only light;
 }
 
 body {
 	background: #ffffff;
-	color: #1d1d1f;
-	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-		"Inter", "Helvetica Neue", Arial, sans-serif;
+	color: #0a0a0a;
+	font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Inter",
+		"Helvetica Neue", Arial, sans-serif;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.02em;
 }
 
-
-
-// Всегда светлая (белая) тема, даже если на телефоне включён тёмный режим
-:root, html, body {
-	color-scheme: only light;
-	background: #ffffff;
-	color: #1d1d1f;
+::selection {
+	background: #0a0a0a;
+	color: #ffffff;
 }
+
+.word-reveal {
+	max-width: 900px;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.08;
+	color: #0a0a0a;
+	font-size: 34px;
+}
+
+@media (min-width: 768px) {
+	.word-reveal {
+		font-size: 64px;
+	}
+}
+

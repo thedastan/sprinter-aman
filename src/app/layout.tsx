@@ -7,14 +7,14 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: SITE_NAME,
-  description: "Быстрая услуга портера!",
+  description: "Быстрая услуга спринтера!",
   themeColor: "#ffffff",
   verification: {
     google: "fQ0IqJz2eTDIDxVnU7cEV8OYPUrHscc9wXzSRQaozgY",
   },
   openGraph: {
     title: SITE_NAME,
-    description: "Быстрая услуга портера!",
+    description: "Быстрая услуга спринтера!",
   },
   robots: "index, follow",
 };

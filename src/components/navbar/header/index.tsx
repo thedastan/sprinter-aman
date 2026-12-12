@@ -4,13 +4,7 @@ import { IoClose, IoCloseOutline } from "react-icons/io5";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { MdAccessTimeFilled } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
-import {
-  PHONE_NUMBER,
-  PHONE_NUMBER_2,
-  PHONE_NUMBER_BILAIN,
-  WHATSAPP_LINK,
-  WHATSAPP_LINK_2,
-} from "@/constants/admin";
+import { PHONE_NUMBER, WHATSAPP_LINK } from "@/constants/admin";
 import Image from "next/image";
 
 import img1 from "@/assets/img/oshka.png";
@@ -46,12 +40,6 @@ const Header = () => {
       tel: PHONE_NUMBER,
       link: `tel:${PHONE_NUMBER}`,
     },
-    {
-      image: img4,
-      tel: PHONE_NUMBER_2,
-      link: WHATSAPP_LINK_2,
-    },
-
     {
       image: img4,
       tel: PHONE_NUMBER,
@@ -187,11 +175,6 @@ const Header = () => {
               <Link href={`tel:${PHONE_NUMBER}`}>
                 <Text color="black" fontSize={14} fontWeight={400}>
                   {PHONE_NUMBER}
-                </Text>
-              </Link>
-              <Link href={`tel:${PHONE_NUMBER_BILAIN}`}>
-                <Text color="black" fontSize={14} fontWeight={400}>
-                  {PHONE_NUMBER_BILAIN}
                 </Text>
               </Link>
             </Box>

@@ -28,7 +28,7 @@ const Services = () => {
           textAlign="center"
         >
           <Text fontSize={{ md: 60, base: 32 }} fontWeight={700}>
-            Быстрая услуга портера!
+            Быстрая услуга спринтера!
           </Text>
           <Flex
             textTransform="uppercase"
@@ -66,7 +66,7 @@ const Services = () => {
               borderRadius={{ md: "10px", base: "8px" }}
               bg="#4762FF"
             >
-              Вызвать Портер
+              Вызвать Спринтер
             </Flex>
           </Link>
         </Flex>

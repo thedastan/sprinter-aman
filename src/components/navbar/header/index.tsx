@@ -35,7 +35,7 @@ const Header = () => {
       <Box
         maxW="1200px"
         mx="auto"
-        bg="rgba(255,255,255,0.75)"
+        bg={isOpen ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.75)"}
         backdropFilter="saturate(160%) blur(18px)"
         border="1px solid rgba(0,0,0,0.08)"
         borderRadius="22px"
@@ -54,7 +54,7 @@ const Header = () => {
             ))}
           </Flex>
 
-          <Flex display={{ base: "none", md: "flex" }} align="center" gap={3}>
+          <Flex display={{ base: "none", md: "flex" }} align="center" gap={3} ml="auto">
             <Link href={tel} textDecor="none">
               <Flex align="center" gap={2} h="44px" px="20px" borderRadius="999px" bg="#0a0a0a" color="white" fontSize="15px" fontWeight={700} _hover={{ bg: "rgba(0,0,0,0.88)" }}>
                 <FaPhoneAlt size={13} /> Позвонить
@@ -67,26 +67,26 @@ const Header = () => {
             </Link>
           </Flex>
 
-          <Box display={{ base: "block", md: "none" }} fontSize="24px" color="#0a0a0a" onClick={() => setIsOpen(!isOpen)} cursor="pointer">
+          <Box display={{ base: "block", lg: "none" }} ml={{ md: 3 }} fontSize="24px" color="#0a0a0a" onClick={() => setIsOpen(!isOpen)} cursor="pointer">
             {isOpen ? <IoClose /> : <RxHamburgerMenu />}
           </Box>
         </Flex>
 
         {isOpen && (
-          <Flex display={{ base: "flex", md: "none" }} flexDirection="column" gap={4} pt={2} pb={5} borderTop="1px solid rgba(0,0,0,0.08)" mt={1}>
+          <Flex display={{ base: "flex", lg: "none" }} flexDirection="column" gap={4} pt={2} pb={5} borderTop="1px solid rgba(0,0,0,0.08)" mt={1}>
             {nav.map((el) => (
               <Link key={el.name} href={el.path} onClick={close} fontSize="17px" color="rgba(0,0,0,0.8)" textDecor="none">
                 {el.name}
               </Link>
             ))}
-            <Flex gap={3} mt={1}>
+            <Flex gap={3} mt={1} display={{ base: "flex", md: "none" }}>
               <Link href={tel} onClick={close} textDecor="none" flex="1">
-                <Flex align="center" justify="center" gap={2} h="46px" borderRadius="999px" bg="#0a0a0a" color="white" fontSize="15px" fontWeight={700}>
+                <Flex w="100%" align="center" justify="center" gap={2} h="48px" borderRadius="999px" bg="#0a0a0a" color="white" fontSize="15px" fontWeight={700}>
                   <FaPhoneAlt size={13} /> Позвонить
                 </Flex>
               </Link>
               <Link href={WHATSAPP_LINK} target="_blank" onClick={close} textDecor="none" flex="1">
-                <Flex align="center" justify="center" gap={2} h="46px" borderRadius="999px" border="1px solid rgba(0,0,0,0.18)" color="#0a0a0a" fontSize="15px" fontWeight={600}>
+                <Flex w="100%" align="center" justify="center" gap={2} h="48px" borderRadius="999px" border="1px solid rgba(0,0,0,0.18)" color="#0a0a0a" fontSize="15px" fontWeight={600}>
                   <IoLogoWhatsapp size={17} /> WhatsApp
                 </Flex>
               </Link>

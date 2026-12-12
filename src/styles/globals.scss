@@ -75,17 +75,42 @@
 
 .container {
 	width: 100%;
-	max-width: 1120px;
+	max-width: 1200px;
 	margin: 0 auto;
 }
 
+html {
+	scroll-behavior: smooth;
+	background: #000000;
+}
+
 body {
-	background: #ffffff;
-	color: #1d1d1f;
-	font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-		"Inter", "Helvetica Neue", Arial, sans-serif;
+	background: #000000;
+	color: #ffffff;
+	font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Inter",
+		"Helvetica Neue", Arial, sans-serif;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.02em;
+}
+
+::selection {
+	background: #ffffff;
+	color: #000000;
+}
+
+.word-reveal {
+	max-width: 900px;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.08;
+	color: #ffffff;
+	font-size: 34px;
+}
+
+@media (min-width: 768px) {
+	.word-reveal {
+		font-size: 64px;
+	}
 }
 

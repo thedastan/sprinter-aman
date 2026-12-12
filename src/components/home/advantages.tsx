@@ -1,56 +1,35 @@
-import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import { Box, Grid, Text } from "@chakra-ui/react";
 import React from "react";
-
-import img1 from "@/assets/img/why1.png";
-import img2 from "@/assets/img/why2.png";
-import img3 from "@/assets/img/why3.png";
-import img4 from "@/assets/img/why4.png";
-import Image from "next/image";
+import { Reveal, WordReveal } from "@/components/ui/motion";
 
 const data = [
-  { image: img1, title: "Опытные грузчики" },
-  { image: img2, title: "Выезд в любой район" },
-  { image: img3, title: "Современный транспорт" },
-  { image: img4, title: "Гибкие условия" },
+  { title: "Гидроборт", desc: "Поднимаем тяжёлое и негабарит без рампы и погрузчиков." },
+  { title: "Выезд в любой район", desc: "Бишкек, Кара-Балта, Сокулук, Иссык-Куль." },
+  { title: "Аккуратно", desc: "Крепим и укладываем груз, бережно обращаемся с вещами." },
+  { title: "Без выходных", desc: "Работаем каждый день, подаём машину быстро." },
 ];
 
 const Advantages = () => {
   return (
-    <Box id="advantages" bg="#f5f5f7" py={{ base: 14, md: 24 }} px="20px">
+    <Box as="section" id="advantages" bg="black" py={{ base: 20, md: 32 }} px={{ base: "16px", md: "20px" }}>
       <div className="container">
-        <Text
-          as="h2"
-          fontSize={{ base: "30px", md: "44px" }}
-          fontWeight={700}
-          letterSpacing="-0.02em"
-          mb={{ base: 8, md: 12 }}
-        >
-          Почему выбирают нас
-        </Text>
-        <Grid
-          templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }}
-          gap={{ base: 4, md: 5 }}
-        >
+        <WordReveal
+          text="Перевозим аккуратно, подаём быстро и всегда берём трубку."
+          className="word-reveal"
+        />
+
+        <Grid templateColumns={{ base: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }} gap={{ base: 4, md: 5 }} mt={{ base: 14, md: 24 }}>
           {data.map((el, index) => (
-            <Flex
-              key={index}
-              flexDir={{ base: "row", lg: "column" }}
-              alignItems="center"
-              justifyContent={{ base: "flex-start", lg: "center" }}
-              textAlign={{ base: "left", lg: "center" }}
-              gap={4}
-              bg="white"
-              borderRadius="20px"
-              p={{ base: 5, lg: 10 }}
-              minH={{ lg: "220px" }}
-            >
-              <Box w={{ base: "56px", lg: "88px" }} h={{ base: "56px", lg: "88px" }} flexShrink={0}>
-                <Image style={{ width: "100%", height: "100%" }} src={el.image} alt="" />
+            <Reveal key={el.title} delay={index * 0.08}>
+              <Box bg="#0d0d0d" border="1px solid rgba(255,255,255,0.08)" borderRadius="24px" p={{ base: 6, md: 8 }} h="100%">
+                <Text fontSize={{ base: "22px", md: "24px" }} fontWeight={700} letterSpacing="-0.02em" color="white">
+                  {el.title}
+                </Text>
+                <Text mt={3} fontSize="16px" color="rgba(255,255,255,0.55)" lineHeight={1.45}>
+                  {el.desc}
+                </Text>
               </Box>
-              <Text fontSize={{ base: "18px", lg: "19px" }} fontWeight={600} color="#1d1d1f">
-                {el.title}
-              </Text>
-            </Flex>
+            </Reveal>
           ))}
         </Grid>
       </div>
